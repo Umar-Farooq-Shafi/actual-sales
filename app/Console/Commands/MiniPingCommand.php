@@ -36,15 +36,11 @@ class MiniPingCommand extends Command
             ->withHeaders([
                 'X-Trace' => 'mini',
             ])
-            ->post(url('/fake-partner'), $payload + ['mode' => null], [
-                'query' => ['mode' => $mode],
-            ]);
+            ->post(url('/fake-partner', ['mode' => $mode]));
 
         $state = 'invalid';
 
-        if ($response->status() === 204) {
-            $state = 'invalid';
-        } else {
+        if ($response->status() !== 204) {
             $status = data_get($response->json(), 'result.status');
 
             if ($status === 'accepted') {
