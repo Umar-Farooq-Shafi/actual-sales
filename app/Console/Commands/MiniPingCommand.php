@@ -17,8 +17,6 @@ class MiniPingCommand extends Command
      */
     public function handle(): int
     {
-        $mode = $this->option('mode');
-
         $payload = [
             'lead' => [
                 'email' => 'john@example.com',
@@ -36,7 +34,7 @@ class MiniPingCommand extends Command
             ->withHeaders([
                 'X-Trace' => 'mini',
             ])
-            ->withQueryParameters(['mode' => $mode])
+            ->withQueryParameters(['mode' => $this->option('mode')])
             ->post(url('/fake-partner'));
 
         $state = 'invalid';
