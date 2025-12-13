@@ -36,7 +36,8 @@ class MiniPingCommand extends Command
             ->withHeaders([
                 'X-Trace' => 'mini',
             ])
-            ->post(url('/fake-partner', ['mode' => $mode]));
+            ->withQueryParameters(['mode' => $mode])
+            ->post(url('/fake-partner'));
 
         $state = 'invalid';
 
