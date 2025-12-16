@@ -7,13 +7,24 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+
+    public function test_should_return_ok()
     {
-        $response = $this->get('/');
+        $response = $this->get('/jobs');
 
         $response->assertStatus(200);
+    }
+
+    public function test_validate_json_data()
+    {
+        $response = $this->get('/jobs');
+
+        $response->assertJson([
+            'data' => [],
+            'links' => [],
+            'meta' => [],
+            'http_status' => 200,
+            'success' => true
+        ]);
     }
 }
